@@ -24,7 +24,7 @@ Privilégie les fichiers courts et les fonctions ciblées. Vise les seuils indic
 | Service métier | 200 |
 | Fonction | 30 |
 
-Un dépassement conduit à examiner la complexité et les responsabilités du code concerné. Ces seuils sont des repères, pas des critères bloquants d’audit ou de livraison. Ne découpe pas artificiellement un fichier pour respecter un seuil. Ils ne s’appliquent pas mécaniquement aux fichiers générés, migrations, schémas, configurations et tests.
+Un dépassement conduit à examiner la complexité et les responsabilités du code concerné. Ces seuils sont des repères, pas des critères bloquants d’audit ou de livraison. Ne découpe pas artificiellement un fichier et ne compresse pas le code ou le CSS pour respecter un seuil. Vérifie les responsabilités réelles des modules, pas seulement leur taille. Ils ne s’appliquent pas mécaniquement aux fichiers générés, migrations, schémas, configurations et tests.
 
 ## Lisibilité
 
@@ -40,7 +40,7 @@ Tu es responsable de la qualité du code produit ou modifié. Améliore les port
 
 ## Expérience utilisateur
 
-Respecte le [Design System DV Group](stack.md). Produis des interfaces cohérentes, accessibles et adaptées aux usages et aux écrans concernés. Prévois des comportements compréhensibles en cas de chargement, d’absence de données ou d’erreur.
+Respecte le [Design System DV Group](stack.md). Produis des interfaces cohérentes, accessibles et adaptées aux usages et aux écrans concernés. Prévois des comportements compréhensibles en cas de chargement, d’absence de données ou d’erreur. Les actions, navigations et indicateurs présentés comme opérationnels doivent réellement fonctionner. Omet ou identifie clairement les éléments indisponibles, simulés ou incomplets ; ne présente pas une valeur statique comme une donnée métier calculée.
 
 ## Autonomie
 

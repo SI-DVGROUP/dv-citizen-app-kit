@@ -16,6 +16,6 @@ Informations métier, source de vérité et usages ; renvoi vers la documentatio
 Résultats observables attendus.
 
 ## Suivi fonctionnel
-Questions ouvertes, limitations et état de validation métier.
+Questions ouvertes, limitations et état de validation métier. Identifier les comportements prévus mais non disponibles, sans les présenter comme implémentés.
 
 Omettre les sections non pertinentes. Maintenir le fonctionnement attendu actuel ; distinguer ce qui est prévu de ce qui est effectivement disponible. Aucun plan technique ni exemple de code obligatoire.

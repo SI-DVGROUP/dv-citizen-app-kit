@@ -14,3 +14,6 @@ Pour chaque domaine concerné, la documentation fonctionnelle ou de gouvernance 
 ## État du template
 
 Ce kit ne contient pas encore de données applicatives ni de modèle métier. Pour chaque projet, identifier la source de vérité propre au besoin avant de concevoir le stockage. La classification officielle, les durées de conservation et les propriétaires restent à confirmer par le propriétaire métier ou l'IT.
+
+## Persistance métier dès la première version fonctionnelle
+Lorsque le besoin exige de retrouver les informations après fermeture ou rechargement, utilise la persistance prévue par la stack, y compris avec des données exclusivement fictives en local. L’état du navigateur ou un stockage éphémère ne remplace pas la base métier. Préserve l’historique lorsque le besoin le prévoit. Les décisions relatives aux données réelles restent soumises à la gouvernance ; leur absence ne bloque pas les travaux fictifs indépendants autorisés.

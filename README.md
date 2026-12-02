@@ -1,6 +1,6 @@
-# DV Citizen Spec Kit — V2.6
+# DV Citizen Spec Kit — V2.7
 
-Cadre documentaire pour créer des applications métier avec une IA dans le périmètre DV Group. Aucun starter, service ou pipeline opérationnel n'est fourni.
+Cadre documentaire pour créer des applications métier avec une IA dans le périmètre DV Group. Aucun starter, service ou pipeline opérationnel n'est fourni. Le kit permet à l’agent d’initialiser une application fonctionnelle dans un dépôt autorisé, même vide. Un prototype métier local reste évolutif et respecte la stack applicable.
 
 ## Pour le Citizen
 Ouvre le dépôt approuvé dans ton agent IA autorisé, demande-lui de suivre `AGENTS.md` et décris simplement ton besoin. Réponds aux questions métier et valide les résultats. L’agent gère les choix techniques, les specs, le démarrage local, les corrections et les vérifications dans les limites de ses permissions. Il ne te délègue pas les opérations techniques qu’il peut réaliser. La mise en production reste sous gouvernance IT. Il peut proposer une alternative métier utile ; tu restes libre de choisir dans le cadre autorisé.
