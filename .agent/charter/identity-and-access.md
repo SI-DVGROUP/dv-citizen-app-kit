@@ -34,3 +34,6 @@ Cette charte est le résumé normatif du standard identité et accès validé po
 - [MUST] Le parcours automatisé n'expose au Citizen ni privilège d'administration du tenant, ni choix de scopes/permissions, ni possibilité de fournir des URLs ou identifiants de fournisseur arbitraires.
 - [MUST] Appliquer le moindre privilège, TLS avec validation de certificat, et les règles de `.agent/charter/security.md` et `.agent/charter/integrations.md`.
 - [MUST] Ne jamais inventer un tenant, une permission, un secret, une portée ou une configuration d'environnement. Le Citizen ne choisit pas les permissions techniques.
+
+## Prototype local
+Le standard ci-dessus reste la cible obligatoire. Seule la simulation locale isolée, fictive et non livrable définie dans [la charte sécurité](security.md) est autorisée avant disponibilité d'Entra. Elle ne constitue ni un compte local supplémentaire du système réel, ni une validation de l'intégration.

@@ -1,9 +1,3 @@
-# Spécifications
+# Spécifications vivantes
 
-Chaque changement significatif est relié à une spécification. Conserver la demande originale, les règles métier confirmées, les données, les intégrations, les décisions, les tests et la validation fonctionnelle. Utiliser `.agent/templates/specification.md`.
-
-- `active/` : demandes en cours ou en attente de clarification.
-- `blocked/` : demandes interrompues dans l'attente d'une décision ou d'une autorisation.
-- `completed/` : demandes validées fonctionnellement par le Citizen.
-
-Ne déplacer une spec vers `completed/` qu'après validation explicite. Une demande bloquée ne justifie jamais un contournement.
+Organiser les specs par domaine fonctionnel, non par statut de demande. Utiliser le [modèle](../.agent/templates/specification.md). Actualiser les règles en vigueur lors des changements significatifs ; conserver l'historique des demandes et décisions dans le suivi approuvé ou Git, sans secrets. Une correction purement technique ou visuelle ne nécessite pas de nouvelle spec si le comportement attendu ne change pas. Les escalades sont dans `docs/escalations/`.

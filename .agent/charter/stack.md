@@ -1,56 +1,29 @@
-# Stack technique
+# Stack DV Group
 
-## Profil cible
+## Technologies structurantes obligatoires selon le besoin
+- Node.js, TypeScript (JavaScript ESM pour la configuration).
+- pnpm et Turborepo pour le monorepo.
+- Next.js, React, Tailwind CSS pour le Web.
+- NestJS pour l'API ; PostgreSQL et Prisma pour la persistance relationnelle.
+- Microsoft Entra ID via OIDC pour l'identité, selon la charte dédiée.
+- Expo et React Native si un client mobile est nécessaire.
+- Docker pour la conteneurisation ; Docker Compose pour le développement local lorsque nécessaire.
 
-DV Citizen Starter définit un socle TypeScript en monorepo. Le profil comprend une application Web, une API et une base relationnelle ; le mobile est optionnel selon le besoin métier. Ce kit ne contient pas de manifests ni de code applicatif ; les commandes de développement et de validation appartiennent au projet Citizen.
+Le profil de référence est Web, API et persistance relationnelle ; le mobile est optionnel. Ne remplace pas une technologie structurante ni n’introduis un autre langage, framework structurant, stockage, fournisseur d’identité, hébergement ou outil CI/CD sans décision IT. Les bibliothèques de validation, UI, tests, qualité et autres outils complémentaires sont choisies par l'agent selon le besoin et les politiques de sécurité et licences applicables. Le Design System DV Group est obligatoire pour les interfaces ; applique la règle ci-dessous. Ne demande pas au Citizen de choisir un package.
 
-## Exigence d'autonomie à la livraison
+## Design System DV Group (obligatoire)
+La référence est le dépôt privé [SI-DVGROUP/shared](https://github.com/SI-DVGROUP/shared/tree/dev). Utilise les packages publiés et autorisés du Design System pour les composants, layouts, navigation, typographies (fonts), styles et éléments de marque qu’ils couvrent, sur Web et mobile selon le besoin. Consulte leur documentation et leurs manifests accessibles pour identifier les noms exacts, versions compatibles et modalités d’utilisation ; la branche dev est une référence documentaire, pas une obligation d’installer une version de développement.
 
-- [MUST] Déterminer centralement la stack et les capacités standards afin que l'agent puisse implémenter et tester les features et fixtures conformes sans validation manuelle par demande.
-- [MUST] Automatiser les ressources standards propres à un projet au moyen de valeurs par défaut ou d'un parcours self-service limité au catalogue approuvé ; leur livraison peut rester soumise aux contrôles d'environnement prévus.
-- [MUST] Traiter une capacité hors catalogue comme une évolution du produit plateforme avant de la proposer aux projets ; ne pas demander au Citizen de contourner le cadre ou de configurer des privilèges techniques.
+Réutilise également les autres services et composants partagés autorisés lorsqu’ils couvrent le besoin. Ne recrée pas un composant ou une police déjà fourni, ne substitue pas un autre Design System et ne copie pas les sources privées pour contourner un accès manquant. Pour un besoin non couvert, complète l’interface de façon cohérente avec les standards existants, sans imposer de bibliothèque supplémentaire au Citizen. Les parcours, compositions et fonctionnalités métier restent libres. Toute dérogation au Design System nécessite une décision IT.
 
-Ces exigences décrivent le cadre de développement ; ce kit reste documentaire et ne fournit pas de scaffold applicatif.
+Si le registre, les packages ou les fonts ne sont pas accessibles, escalade uniquement cet accès ; poursuis les travaux indépendants autorisés. Un prototype local peut utiliser des éléments provisoires clairement identifiés, mais ne peut être déclaré conforme ni livré tant que les éléments obligatoires ne sont pas intégrés et vérifiés. Ne demande pas au Citizen de fournir un token ou de choisir une police technique. N’invente aucun nom de package, de police ou de configuration.
 
-| Composant | Technologie cible | Rôle et statut |
-| --- | --- | --- |
-| Runtime | Node.js `24.20.0` | Runtime des applications et images conteneurisées |
-| Langages | TypeScript ; JavaScript ESM pour la configuration | TypeScript `6.0.0-beta` est une préversion ; validation IT requise avant d'en faire le standard stable |
-| Monorepo | pnpm `10.15.0`, Turborepo `2.5.6` | Workspaces et orchestration des applications |
-| Web | Next.js `16.3.0`, React `19.2.x`, Tailwind CSS `4.1.x` | Interface métier Web |
-| UI | Système de composants partagé DV Group, icônes Lucide | Accès au registre et composants autorisés à confirmer par l'IT |
-| API | NestJS `12`, TypeScript ESM, Express | Règles métier, contrôle des autorisations, services et accès aux données |
-| Validation des entrées | Zod, class-validator, class-transformer | Validation aux frontières de confiance selon le standard retenu |
-| Données | PostgreSQL `18.6`, Prisma `7.10.0` et adaptateur PostgreSQL | Stockage relationnel ; versions exactes à confirmer avant initialisation |
-| Identité | Microsoft Entra ID via OIDC | Modèle de référence validé ; le provisionnement propre à chaque application doit être automatisé par la plateforme à partir de paramètres préapprouvés |
-| Mobile (optionnel) | Expo `57`, React Native `0.86.3`, Expo Router | Client natif si le besoin métier le justifie ; builds gérés par EAS après approbation |
-| Tests API/Web | Vitest `5`, tests NestJS, Supertest `7`, Testing Library, jsdom | Tests automatisés des services, routes et composants |
-| Tests mobile | Jest `29`, jest-expo | À utiliser uniquement si l'application mobile est retenue |
-| Qualité | Oxlint, Prettier, TypeScript strict | Lint, format et vérification de types |
-| Build | Turborepo, images Docker multi-stage | Build coordonné des workspaces et conteneurs |
-| Développement local | Docker Compose avec PostgreSQL | Environnement local à configurer dans le template |
-| Hébergement cible | Conteneurs, GHCR et Kubernetes/Kustomize | À confirmer par l'IT pour ce template |
-| CI/CD | GitHub Actions et Jenkins | Choix et responsabilités à confirmer ; aucun pipeline n'est activé ici |
-| Secrets | Variables d'environnement et magasin de secrets géré | À définir avec l'IT ; aucun secret réel dans le dépôt |
-| Observabilité | OpenTelemetry, Pino, Sentry ; performance avec k6 | À confirmer comme standards avant d'ajouter les dépendances |
+## Versions et audits
+Aucune version n’est figée dans cette charte. N’intègre pas de paramètres propres à un déploiement dans le kit générique. Choisis des versions stables, maintenues et compatibles ; conserve les versions résolues dans les manifests et fichiers de verrouillage.
 
-## Commandes cibles
+Réalise un audit des dépendances à l'initialisation du projet, lors de tout changement de dépendances directes ou transitives, lors des interventions de maintenance et avant livraison. Une modification mineure sans changement de dépendances, hors maintenance et livraison, ne déclenche pas à elle seule un nouvel audit. Traite néanmoins toute vulnérabilité connue découverte pendant une intervention.
 
-Après création des manifests du projet, les commandes prévues sont `pnpm install --frozen-lockfile`, `pnpm dev`, `pnpm build`, `pnpm test`, `pnpm lint`, `pnpm typecheck` et `pnpm format:check`. Elles ne sont pas exécutables dans ce kit documentaire.
+Si un audit est défavorable, analyse les vulnérabilités, mets à jour, remplace ou retire les dépendances concernées, vérifie la compatibilité et les régressions, puis relance l'audit. Applique aussi les mises à jour majeures nécessaires si compatibles ou après adaptation vérifiée. Ne masque pas un résultat, ne désactive pas un contrôle et ne force pas une mise à jour incompatible. Si une correction conforme est impossible, documente le risque résiduel et escalade ; ne déclare pas la conformité ni ne publie sans décision IT applicable. Si l'audit est indisponible, indique qu'il n'a pas été exécuté et ne présente pas la livraison comme conforme. Consigne la date, le périmètre, le résultat et les limites des contrôles dans les traces projet, sans secrets.
 
-## Décisions restantes
-
-- [MUST] Confirmer une version stable de TypeScript et les versions exactes des outils avant de qualifier le socle de stable.
-- [MUST] Confirmer l'accès au système de composants partagé et à son registre pour tous les forks.
-- [MUST] Choisir et documenter un mécanisme CI/CD unique ou des rôles non redondants avant activation.
-- [MUST] Confirmer l'identité d'entreprise, l'hébergement, la gestion des secrets et l'observabilité applicables.
-- [MUST] Utiliser TLS et des certificats valides sur tous les échanges réseau ; ne jamais désactiver leur validation.
-- [MUST] Ne pas intégrer d'identifiants d'application, noms d'environnement, domaines, URL ou paramètres propres à un déploiement.
-
-## Règles d'évolution
-
-- [MUST] Ne pas introduire un autre langage, framework, stockage, fournisseur d'identité, hébergement ou outil CI/CD sans validation IT.
-- [MUST] Réutiliser les composants et services partagés autorisés pour le projet concerné.
-- [SHOULD] Préférer une extension de l'architecture validée à l'ajout d'une nouvelle couche ; justifier tout écart dans la spécification.
-- [MUST] Si un besoin ne peut pas être réalisé avec la stack formellement validée, arrêter la partie concernée et créer une fiche dans `specs/blocked/`.
-- [MUST] Ne pas inventer de technologie, commande, configuration ou approbation absente des décisions validées.
+## Capacités plateforme à confirmer
+Le Design System est obligatoire ; ses modalités d’accès et de distribution restent à confirmer par projet. GHCR, Kubernetes/Kustomize, GitHub Actions/Jenkins, EAS pour les builds mobiles, le magasin de secrets et les standards d'observabilité (OpenTelemetry, Pino, Sentry, k6) restent soumis aux confirmations IT du projet. Le provisionnement Entra standard doit être automatisé par la plateforme ; le modèle d'identité est approuvé mais l'automatisation n'est pas fournie ici. N'invente aucun identifiant, accès ou approbation. Une politique de licences ou de sécurité inconnue nécessite une clarification IT ciblée avant l'ajout concerné.

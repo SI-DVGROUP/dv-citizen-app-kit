@@ -2,6 +2,8 @@
 
 Microsoft Entra ID est le nom actuel d'Azure Active Directory (Azure AD). Dans ce guide, « annuaire » désigne le tenant d'entreprise approuvé.
 
+Ce guide illustre le standard : les champs, schémas physiques et exemples de code ne sont pas des prescriptions supplémentaires. La [charte identité](../.agent/charter/identity-and-access.md) est normative.
+
 ## 1. Deux concepts métier distincts
 
 ### Account : identité d'accès

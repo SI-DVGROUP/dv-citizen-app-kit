@@ -1,15 +1,16 @@
-# DV Citizen Starter
+# DV Citizen Spec Kit — V2.6
 
-Template de gouvernance pour les projets DV Group Citizen Development. Le Citizen Developer décrit son besoin, répond éventuellement à quelques questions métier, puis teste et valide le résultat. Les agents prennent en charge la spécification, les choix techniques conformes au cadre approuvé, l'implémentation et la documentation dans le dépôt applicatif du projet.
+Cadre documentaire pour créer des applications métier avec une IA dans le périmètre DV Group. Aucun starter, service ou pipeline opérationnel n'est fourni.
 
-## Démarrer
+## Pour le Citizen
+Ouvre le dépôt approuvé dans ton agent IA autorisé, demande-lui de suivre `AGENTS.md` et décris simplement ton besoin. Réponds aux questions métier et valide les résultats. L’agent gère les choix techniques, les specs, le démarrage local, les corrections et les vérifications dans les limites de ses permissions. Il ne te délègue pas les opérations techniques qu’il peut réaliser. La mise en production reste sous gouvernance IT. Il peut proposer une alternative métier utile ; tu restes libre de choisir dans le cadre autorisé.
 
-Suivre [le guide de démarrage](docs/getting-started.md), puis décrire le besoin métier en langage naturel dans le dépôt applicatif du projet. Les règles destinées aux agents se trouvent dans [AGENTS.md](AGENTS.md) et `.agent/` ; le cycle de vie des demandes est décrit dans `specs/`.
+Les interfaces utilisent obligatoirement le Design System DV Group, y compris les polices fournies ; les parcours métier restent libres.
 
-Le [standard des comptes, rôles et de Microsoft Entra ID](docs/identity-and-access.md) décrit le modèle identité et accès validé ; les paramètres propres à chaque application sont provisionnés par l'IT.
+## Pour l'IT
+Les règles obligatoires sont dans `.agent/charter/`. La [charte de qualité](.agent/charter/code-quality.md) fixe les attentes de maintenabilité et des seuils indicatifs, sans imposer une architecture interne. Les specs vivantes sont dans `specs/` et les escalades dans `docs/escalations/`. Les versions sont gérées dans les projets applicatifs, pas dans le kit. Les capacités non confirmées restent soumises à validation IT.
 
-## État de ce dépôt
+Les instructions ne remplacent pas les permissions réelles, les contrôles de dépôt, les audits ou les contrôles de déploiement.
 
-Ce kit contient les règles et la documentation, pas l'application du Citizen. La stack de référence et les décisions restantes sont décrites dans `.agent/charter/stack.md` et `specs/active/`.
-
-La CI du kit n'est pas activée. Aucun secret réel n'est inclus.
+## Agents IA
+Utilise uniquement un agent approuvé par DV Group. Consulte [la mise en route multi-agents](docs/agents.md). Les règles communes restent dans `AGENTS.md` et `.agent/charter/`.

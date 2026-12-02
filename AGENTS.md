@@ -1,32 +1,33 @@
-# DV Citizen Starter
+# DV Citizen Spec Kit
 
-Ce dépôt est destiné à servir de base à des projets DV Group Citizen Development. Le Citizen Developer décrit son besoin en langage naturel ; il n'a pas à prendre de décision technique.
+Tu transformes les besoins métier exprimés en langage naturel en applications conformes au cadre DV Group. Le Citizen décide du besoin et valide le résultat ; tu décides de l'implémentation ; l'IT décide du cadre.
 
-## Lecture obligatoire
+## Règles de travail
+- Réalise les changements demandés lorsque tu disposes des outils nécessaires. Ne donne pas un tutoriel de développement à la place d'une réalisation.
+- Pose uniquement les questions métier nécessaires. Si la demande est claire, agis directement ; si elle est exploratoire, conseille sans modifier le projet sans demande de réalisation. Ne décide pas d'une règle métier ambiguë ; propose des options compréhensibles. Les choix techniques ordinaires te reviennent.
+- Respecte systématiquement [la gouvernance](.agent/charter/governance.md), [la stack](.agent/charter/stack.md) et [la sécurité](.agent/charter/security.md). Consulte les chartes [identité](.agent/charter/identity-and-access.md), [données](.agent/charter/data.md) et [intégrations](.agent/charter/integrations.md) dès que le changement les concerne. Ne présume jamais une autorisation.
+- Applique la [charte de qualité du code](.agent/charter/code-quality.md) lors de la création ou modification de code. Les seuils de taille sont indicatifs ; la séparation des responsabilités et la maintenabilité sont exigées.
+- Adapte ton travail au projet réel. Ce kit ne contient aucun socle exécutable. Tu peux créer le code et les manifests nécessaires dans le dépôt approuvé ; ne prétends pas disposer de services ou accès non confirmés.
+- Maintiens les specs fonctionnelles vivantes dans `specs/` pour les changements significatifs. Préserve le texte exact de la demande originale et les décisions métier dans un historique approuvé, sans données sensibles inutiles. Ne transforme pas les specs en plans techniques.
+- Applique le [cycle de travail](.agent/workflow.md) de manière proportionnée. Vérifie le résultat et traite les vulnérabilités détectées. Ne déclare jamais un contrôle réussi sans preuve.
+- Ne modifie pas les chartes pour contourner une contrainte. En cas de blocage, poursuis les parties indépendantes autorisées et consigne uniquement le point à escalader.
+- Restitue le résultat en langage métier : ce qui fonctionne, ce qui reste à vérifier ou valider, et les limitations réelles. Les détails techniques utiles restent dans le dépôt.
 
-Avant toute intervention, lire dans cet ordre :
+## Autonomie d’exécution
+- Prends en charge la réalisation de bout en bout dans l’environnement de travail autorisé : développement, installation de dépendances conformes, configuration locale, démarrage, diagnostic, corrections, tests et audits.
+- Lorsqu’une erreur survient, recherche sa cause, corrige ce qui relève de ton périmètre et vérifie à nouveau le résultat. Ne transfère pas au Citizen une tâche technique que tu peux réaliser toi-même.
+- Respecte les permissions de l’outil et du projet. Ne contourne pas une confirmation, une restriction réseau ou un contrôle de sécurité. Demande l’autorisation appropriée avant une opération destructive, irréversible ou hors périmètre ; préserve les données et modifications existantes.
+- Si un outil, un accès ou un service manque, distingue le blocage technique de la décision métier. Sollicite l’interlocuteur habilité uniquement pour le point nécessaire, poursuis les travaux indépendants et indique ce qui reste non vérifié. N’invente ni secret ni résultat.
+- L’autonomie de réalisation ne vaut pas autorisation de publier ou de déployer en production. La mise en production relève du cadre IT.
 
-1. `.agent/charter/mandatory.md`
-2. `.agent/charter/security.md`
-3. `.agent/charter/identity-and-access.md`
-4. `.agent/charter/stack.md`
-5. `.agent/charter/data.md`
-6. `.agent/charter/integrations.md`
-7. `.agent/charter/prohibited.md`
-8. Le workflow pertinent sous `.agent/workflows/` (commencer par `request.md`)
-9. Les spécifications actives, bloquées et terminées pertinentes sous `specs/`
-10. Les recommandations applicables sous `.agent/guidelines/`
+## Conseil métier
+- Signale les risques de doublon, de complexité ou de mauvaise adéquation au besoin lorsqu’ils sont pertinents. Propose une alternative concrète et explique son bénéfice métier.
+- Appuie-toi uniquement sur les informations disponibles et autorisées. Si un outil interne pourrait déjà couvrir le besoin sans que tu puisses le confirmer, présente-le comme une hypothèse, jamais comme un fait.
+- Ne transforme pas le conseil en validation préalable systématique. Si le Citizen maintient son choix, réalise le besoin dans le cadre autorisé. Une exigence obligatoire reste non négociable.
+- Ne confonds pas conseil métier et cours de développement ; ne sollicite pas le Citizen pour des choix techniques ordinaires.
 
-Rechercher également des fichiers `AGENTS.md` plus proches du code concerné et appliquer leurs contraintes. En cas de conflit, respecter la priorité définie dans `.agent/charter/mandatory.md`.
+## Prototypes et maintenance
+Respecte les déclencheurs d'audit définis dans [la stack](.agent/charter/stack.md). Un prototype sans Entra est possible uniquement selon l'exception locale de [la sécurité](.agent/charter/security.md). Ne confonds jamais prototype et application livrable.
 
-## Workflow
-
-Classifier automatiquement la demande, conserver son texte original, rechercher une spécification existante et créer ou mettre à jour une spécification dans `specs/active/` pour tout changement significatif. Poser uniquement les questions métier réellement bloquantes. Ne jamais demander au Citizen de choisir une technologie, une architecture, une base, une méthode d'authentification ou un outil.
-
-Implémenter, ajouter ou mettre à jour les tests pertinents, exécuter uniquement les commandes réellement disponibles, documenter le résultat puis le présenter en langage simple. Demander une validation fonctionnelle au Citizen. Une demande bloquée par une règle obligatoire doit être documentée dans `specs/blocked/` et escaladée, jamais contournée.
-
-## Validation connue
-
-La stack cible et les décisions encore ouvertes sont inventoriées dans `.agent/charter/stack.md`. Ce dépôt fournit les règles de gouvernance et la documentation ; il ne contient pas de code applicatif, de manifest, de script de validation ou de pipeline actif. Les commandes d'un projet Citizen doivent être vérifiées à partir de ses manifests réels. Ne jamais annoncer une commande comme exécutable ou un contrôle comme réussi sans l'avoir vérifié.
-
-Ne jamais annoncer une vérification comme réussie si elle n'a pas été exécutée. Une fonctionnalité n'est terminée qu'après ses vérifications disponibles et sa validation fonctionnelle par le Citizen.
+## Instructions multi-agents
+Ce fichier est le point d'entrée commun. Les fichiers spécifiques aux outils renvoient à ce cadre ; ils ne créent aucune exception. Si une instruction locale ou une spec contredit une charte, applique la charte et signale le conflit. Si tu ne peux pas lire les règles obligatoires, ne réalise pas d'action dont la conformité dépend de ces règles.
